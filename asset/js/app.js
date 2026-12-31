@@ -201,8 +201,10 @@ Q.app = {
                     <div class="surah-name">${Q.escapeHtml(c.surah)}</div>
                     <div class="surah-meta">${Q.escapeHtml(c.arti)} · ${c.ayaCount} ayat</div>
                 </div>
-                <div class="surah-arabic">${Q.escapeHtml(c.arabicName)}</div>
             `;
+            const kal = Q.kaligrafiGlyph(parseInt(c.id, 10), 30, null);
+            kal.classList.add('surah-arabic');
+            item.appendChild(kal);
             item.onclick = () => this.openSurah(c.id);
             frag.appendChild(item);
         });
@@ -221,10 +223,11 @@ Q.app = {
             Q.$('ayahTitle').textContent = ch ? ch.surah : `Surah ${surahId}`;
             Q.$('ayahSubtitle').textContent = ch ? `${ch.ayaCount} ayat · ${ch.type}` : '';
 
-            // Bismillah
+            // Bismillah (kaligrafi)
             const bismillah = Q.$('bismillah');
             if (surahId !== '1' && surahId !== '9') {
-                bismillah.textContent = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+                bismillah.innerHTML = '';
+                bismillah.appendChild(Q.kaligrafiGlyph(115, 44, null));
                 bismillah.classList.remove('hidden');
             } else {
                 bismillah.classList.add('hidden');
@@ -268,7 +271,7 @@ Q.app = {
                         <button class="icon-btn ayah-gen" data-surah="${Q.state.currentSurahId}" data-ayah="${number}" title="Buat gambar"><i class="fas fa-image"></i></button>
                     </div>
                 </div>
-                <div class="ayah-arabic tajweed-text">${styled}<span class="ayah-end">${Q.toArabicNum(number)}</span></div>
+                <div class="ayah-arabic tajweed-text">${styled}<span class="ayah-end">\u06DD${Q.toArabicNum(number)}</span></div>
                 <p class="ayah-latin">${Q.escapeHtml(a.teksLatin || '')}</p>
                 <p class="ayah-indo">${Q.escapeHtml(a.teksIndonesia || '')}</p>
             `;

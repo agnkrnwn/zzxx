@@ -1,3 +1,30 @@
+/* ================= Font kaligrafi & mushaf ================= */
+@font-face {
+    font-family: "surah";
+    src: url("../font/font-kaligrafi.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "fk";
+    src: url("../font/fk.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "aref-ruqaa";
+    src: url("../font/Aref-Ruqaa.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "nu-kaligrafi";
+    src: url("../font/NU-KALIGRAFI.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "surah-quran-nu";
+    src: url("../font/surahqurannu.woff2") format("woff2");
+    font-display: swap;
+}
+
 /* ================= Design tokens ================= */
 :root {
     --bg: #0b1220;
@@ -224,12 +251,15 @@ input, select { font-family: inherit; }
 .ayah-actions .icon-btn { width: 34px; height: 34px; font-size: 14px; }
 
 .ayah-arabic {
+    font-family: "fk", "Scheherazade New", "Amiri", serif;
     font-size: 26px;
     line-height: 2.1;
     direction: rtl;
     text-align: right;
     margin: 4px 0 10px;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ccmp" 1, "rlig" 1;
 }
+.ayah-end { font-family: "fk", serif; color: var(--accent); margin-left: 4px; }
 .ayah-arabic .ayah-end { color: var(--accent); margin-left: 2px; }
 .ayah-latin { font-style: italic; color: var(--fg); margin: 0 0 4px; font-size: 14px; }
 .ayah-indo { color: var(--fg-muted); margin: 0; font-size: 14px; }

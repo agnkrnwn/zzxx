@@ -145,6 +145,16 @@
                     <div id="templateGrid" class="template-grid"></div>
                 </div>
 
+                <div class="control-group">
+                    <label class="control-label">Gaya Ornamen</label>
+                    <select id="ornamentStyle" class="select-input">
+                        <option value="none">Tanpa</option>
+                        <option value="line" selected>Garis</option>
+                        <option value="dot">Titik</option>
+                        <option value="frame">Bingkai</option>
+                    </select>
+                </div>
+
                 <div class="control-row">
                     <div class="control-group">
                         <label class="control-label">Background</label>
@@ -176,9 +186,9 @@
                         <label class="switch-row"><span>Latin</span><input type="checkbox" id="layerLatin" class="toggle" checked></label>
                         <label class="switch-row"><span>Indonesia</span><input type="checkbox" id="layerIndonesian" class="toggle" checked></label>
                         <label class="switch-row"><span>Judul</span><input type="checkbox" id="layerTitle" class="toggle" checked></label>
-                        <label class="switch-row"><span>Ornamen</span><input type="checkbox" id="layerOrnament" class="toggle" checked></label>
-                        <label class="switch-row"><span>Watermark</span><input type="checkbox" id="layerWatermark" class="toggle"></label>
+                        <label class="switch-row"><span>Watermark</span><input type="checkbox" id="layerWatermark" class="toggle" checked></label>
                     </div>
+                    <input id="watermarkText" type="text" class="select-input" placeholder="@username" value="@al.aafiya">
                 </div>
 
                 <button id="downloadBtn" class="primary-btn"><i class="fas fa-download"></i> Download PNG</button>

@@ -57,9 +57,11 @@ Q.gen = {
         ratio: '9:16',
         template: 'dark-gold',
         bg: null, accent: null, text: null,
-        fontId: 'hafs_uthmanic_v14_full',
+        fontId: 'fk',
         fontSize: 60,
-        layers: { latin: true, indonesian: true, title: true, ornament: true, watermark: false }
+        ornamentStyle: 'line',
+        watermarkText: '@al.aafiya',
+        layers: { latin: true, indonesian: true, title: true, watermark: true }
     },
 
     init() {
@@ -130,8 +132,9 @@ Q.gen = {
         Q.$('layerLatin').onchange = (e) => { this.state.layers.latin = e.target.checked; this.render(); };
         Q.$('layerIndonesian').onchange = (e) => { this.state.layers.indonesian = e.target.checked; this.render(); };
         Q.$('layerTitle').onchange = (e) => { this.state.layers.title = e.target.checked; this.render(); };
-        Q.$('layerOrnament').onchange = (e) => { this.state.layers.ornament = e.target.checked; this.render(); };
         Q.$('layerWatermark').onchange = (e) => { this.state.layers.watermark = e.target.checked; this.render(); };
+        Q.$('ornamentStyle').onchange = (e) => { this.state.ornamentStyle = e.target.value; this.render(); };
+        Q.$('watermarkText').oninput = (e) => { this.state.watermarkText = e.target.value; this.render(); };
 
         Q.$('downloadBtn').onclick = () => this.download();
     },
@@ -186,8 +189,9 @@ Q.gen = {
         Q.$('layerLatin').checked = this.state.layers.latin;
         Q.$('layerIndonesian').checked = this.state.layers.indonesian;
         Q.$('layerTitle').checked = this.state.layers.title;
-        Q.$('layerOrnament').checked = this.state.layers.ornament;
         Q.$('layerWatermark').checked = this.state.layers.watermark;
+        Q.$('ornamentStyle').value = this.state.ornamentStyle;
+        Q.$('watermarkText').value = this.state.watermarkText;
 
         const showAyah = this.state.type === 'ayah';
         Q.$('rangeGroup').style.display = showAyah ? '' : 'none';
@@ -257,6 +261,7 @@ Q.gen = {
     /* ----- render ----- */
     async render() {
         const fontName = await Q.loadArabicFont(this.state.fontId);
+        if (this.state.type === 'surah') await Q.loadLocalFont('surah');
         const size = this.state.type === 'ayah'
             ? this._fitFontSize(fontName, this.state.ayahNumber)
             : this.state.fontSize;
@@ -328,10 +333,7 @@ Q.gen = {
             ? `'${fontName}', 'Scheherazade New', 'Amiri', serif`
             : "'Scheherazade New', 'Amiri', serif";
 
-        if (this.state.layers.ornament) {
-            card.appendChild(this._ornamentLine(accent, u, Math.round(70 * u)));
-            card.appendChild(this._ornamentLine(accent, u, ratio.h - Math.round(70 * u)));
-        }
+        this._renderOrnament(card, accent, u, ratio);
 
         const content = document.createElement('div');
         content.style.position = 'absolute';
@@ -343,21 +345,21 @@ Q.gen = {
         card.appendChild(content);
 
         if (this.state.type === 'surah') {
-            this._buildSurahContent(content, { accent, text, sub, arabicFont, u });
+            this._buildSurahContent(content, { accent, text, sub, u });
         } else {
             this._buildAyahContent(content, { accent, text, sub, arabicFont, u }, ayahNumber, fontSize);
         }
 
-        if (this.state.layers.watermark) {
+        if (this.state.layers.watermark && this.state.watermarkText) {
             const wm = document.createElement('div');
-            wm.textContent = 'Quran Studio';
+            wm.textContent = this.state.watermarkText;
             wm.style.position = 'absolute';
             wm.style.left = '50%';
-            wm.style.bottom = Math.round(40 * u) + 'px';
+            wm.style.bottom = this._wmBottom(u) + 'px';
             wm.style.transform = 'translateX(-50%)';
-            wm.style.fontSize = Math.round(22 * u) + 'px';
+            wm.style.fontSize = Math.round(36 * u) + 'px';
             wm.style.color = sub;
-            wm.style.letterSpacing = '3px';
+            wm.style.letterSpacing = Math.round(2 * u) + 'px';
             wm.style.opacity = '0.6';
             card.appendChild(wm);
         }
@@ -377,59 +379,94 @@ Q.gen = {
         return line;
     },
 
-    _buildSurahContent(parent, { accent, text, sub, arabicFont, u }) {
+    _renderOrnament(card, accent, u, ratio) {
+        const style = this.state.ornamentStyle;
+        if (style === 'none') return;
+
+        if (style === 'frame') {
+            const frame = document.createElement('div');
+            frame.style.position = 'absolute';
+            frame.style.left = Math.round(40 * u) + 'px';
+            frame.style.top = Math.round(40 * u) + 'px';
+            frame.style.width = Math.round((ratio.w - 80 * u)) + 'px';
+            frame.style.height = Math.round((ratio.h - 80 * u)) + 'px';
+            frame.style.border = Math.max(1, Math.round(2 * u)) + 'px solid ' + accent + '55';
+            frame.style.borderRadius = Math.round(14 * u) + 'px';
+            card.appendChild(frame);
+            return;
+        }
+
+        const withDot = style === 'dot';
+        this._appendOrnamentLine(card, accent, u, Math.round(70 * u), withDot);
+        this._appendOrnamentLine(card, accent, u, ratio.h - Math.round(130 * u), withDot);
+    },
+
+    _appendOrnamentLine(card, accent, u, top, withDot) {
+        card.appendChild(this._ornamentLine(accent, u, top));
+        if (withDot) {
+            const dot = document.createElement('div');
+            dot.style.position = 'absolute';
+            dot.style.left = '50%';
+            dot.style.top = (top - Math.round(8 * u)) + 'px';
+            dot.style.width = Math.round(16 * u) + 'px';
+            dot.style.height = Math.round(16 * u) + 'px';
+            dot.style.borderRadius = '50%';
+            dot.style.background = accent;
+            dot.style.transform = 'translateX(-50%)';
+            card.appendChild(dot);
+        }
+    },
+
+    _wmBottom(u) {
+        switch (this.state.ornamentStyle) {
+            case 'frame': return Math.round(72 * u);
+            case 'line':
+            case 'dot': return Math.round(24 * u);
+            default: return Math.round(40 * u);
+        }
+    },
+
+    _buildSurahContent(parent, { accent, text, sub, u }) {
         const ch = Q.getChapter(this.state.surahId);
         if (!ch) return;
 
-        if (this.state.layers.title) {
-            const label = document.createElement('div');
-            label.textContent = 'سُورَة';
-            label.style.fontSize = Math.round(28 * u) + 'px';
-            label.style.color = accent;
-            label.style.letterSpacing = Math.round(8 * u) + 'px';
-            label.style.marginBottom = Math.round(48 * u) + 'px';
-            label.style.fontWeight = '700';
-            parent.appendChild(label);
-        }
-
-        const arabic = document.createElement('div');
-        arabic.textContent = ch.arabicName;
-        arabic.setAttribute('data-role', 'arabic');
-        arabic.style.fontFamily = arabicFont;
-        arabic.style.fontSize = Math.round(130 * u) + 'px';
-        arabic.style.lineHeight = '1.5';
-        arabic.style.direction = 'rtl';
-        arabic.style.color = text;
-        arabic.style.marginBottom = Math.round(40 * u) + 'px';
-        parent.appendChild(arabic);
+        const hero = Q.surahHeroKaligrafi(parseInt(this.state.surahId, 10), Math.round(150 * u), text);
+        hero.style.marginBottom = Math.round(44 * u) + 'px';
+        parent.appendChild(hero);
 
         if (this.state.layers.latin) {
             const latin = document.createElement('div');
             latin.textContent = ch.surah;
-            latin.style.fontSize = Math.round(64 * u) + 'px';
+            latin.style.fontSize = Math.round(56 * u) + 'px';
             latin.style.fontWeight = '700';
             latin.style.color = text;
-            latin.style.marginBottom = Math.round(24 * u) + 'px';
+            latin.style.marginBottom = Math.round(20 * u) + 'px';
             parent.appendChild(latin);
         }
 
         if (this.state.layers.indonesian) {
             const arti = document.createElement('div');
             arti.textContent = `"${ch.arti}"`;
-            arti.style.fontSize = Math.round(40 * u) + 'px';
+            arti.style.fontSize = Math.round(38 * u) + 'px';
             arti.style.color = accent;
             arti.style.fontWeight = '600';
-            arti.style.marginBottom = Math.round(40 * u) + 'px';
+            arti.style.marginBottom = Math.round(28 * u) + 'px';
             parent.appendChild(arti);
         }
 
         if (this.state.layers.title) {
             const info = document.createElement('div');
             info.textContent = `${ch.ayaCount} ayat · ${ch.type}`;
-            info.style.fontSize = Math.round(32 * u) + 'px';
+            info.style.fontSize = Math.round(30 * u) + 'px';
             info.style.color = sub;
+            info.style.marginBottom = Math.round(40 * u) + 'px';
             parent.appendChild(info);
         }
+
+        const bismillah = Q.kaligrafiGlyph(115, Math.round(84 * u), accent);
+        bismillah.style.display = 'block';
+        bismillah.style.textAlign = 'center';
+        parent.appendChild(bismillah);
     },
 
     _buildAyahContent(parent, { accent, text, sub, arabicFont, u }, ayahNumber, fontSize) {
@@ -449,7 +486,6 @@ Q.gen = {
         }
 
         const arabic = document.createElement('div');
-        arabic.textContent = data.text;
         arabic.setAttribute('data-role', 'arabic');
         arabic.style.fontFamily = arabicFont;
         arabic.style.fontSize = Math.round(fontSize * u) + 'px';
@@ -458,6 +494,13 @@ Q.gen = {
         arabic.style.textAlign = 'right';
         arabic.style.color = text;
         arabic.style.marginBottom = Math.round(44 * u) + 'px';
+        arabic.appendChild(document.createTextNode(data.text + ' '));
+        const num = document.createElement('span');
+        num.textContent = '\u06DD' + Q.toArabicNum(ayahNumber);
+        num.style.fontFamily = "'fk', serif";
+        num.style.color = accent;
+        num.style.fontSize = '0.85em';
+        arabic.appendChild(num);
         parent.appendChild(arabic);
 
         if (this.state.layers.latin) {
@@ -523,6 +566,7 @@ Q.gen = {
 
     async _downloadSingle(ayahNumber) {
         const fontName = await Q.loadArabicFont(this.state.fontId);
+        if (this.state.type === 'surah') await Q.loadLocalFont('surah');
         const size = this.state.type === 'ayah'
             ? this._fitFontSize(fontName, ayahNumber)
             : this.state.fontSize;

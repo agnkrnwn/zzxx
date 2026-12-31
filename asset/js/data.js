@@ -35,10 +35,18 @@ const FONT_PRESETS = [
     'noto_naskh_arabic_regular'
 ];
 
+/* Font lokal (sudah di-copy ke asset/font + dideklarasi @font-face di style.css) */
+const LOCAL_FONTS = {
+    fk: 'Mushaf KFGQPC',
+    'aref-ruqaa': 'Aref Ruqaa',
+    'nu-kaligrafi': 'NU Kaligrafi',
+    'surah-quran-nu': 'Surah Quran NU'
+};
+
 const DEFAULT_SETTINGS = {
     theme: 'dark',
     reciterLink: 'https://everyayah.com/data/Alafasy_128kbps/',
-    fontId: 'hafs_uthmanic_v14_full',
+    fontId: 'fk',
     showTajweed: false
 };
 
@@ -207,7 +215,14 @@ Q.getTafsir = async (surahId, ayahNumber) => {
 };
 
 /* ================= Font loading ================= */
+Q.loadLocalFont = async (family) => {
+    try { await document.fonts.load(`16px "${family}"`); } catch (e) {}
+    await document.fonts.ready;
+    return family;
+};
+
 Q.loadArabicFont = async (fontId) => {
+    if (LOCAL_FONTS[fontId]) return Q.loadLocalFont(fontId);
     const fd = Q.state.fonts[fontId];
     if (!fd || !fd.woff2) return '';
     try {
@@ -225,8 +240,38 @@ Q.loadArabicFont = async (fontId) => {
 };
 
 Q.getFontOptions = () => {
-    return FONT_PRESETS.filter((key) => Q.state.fonts[key]).map((key) => ({
-        id: key,
-        label: Q.state.fonts[key].font || key
-    }));
+    const opts = Object.entries(LOCAL_FONTS).map(([id, label]) => ({ id, label }));
+    FONT_PRESETS.filter((key) => Q.state.fonts[key]).forEach((key) => {
+        opts.push({ id: key, label: Q.state.fonts[key].font || key });
+    });
+    return opts;
+};
+
+/* ================= Kaligrafi surah & bismillah (PUA font "surah") ================= */
+Q.pua = (glyphIndex) => String.fromCodePoint(0xE800 + Number(glyphIndex));
+
+Q.kaligrafiGlyph = (glyphIndex, sizePx, color) => {
+    const el = document.createElement('span');
+    el.textContent = Q.pua(glyphIndex);
+    el.style.fontFamily = "'surah', serif";
+    el.style.lineHeight = '1';
+    if (sizePx) el.style.fontSize = sizePx + 'px';
+    if (color) el.style.color = color;
+    return el;
+};
+
+Q.surahHeroKaligrafi = (surahNumber, sizePx, color) => {
+    const wrap = document.createElement('span');
+    wrap.style.display = 'inline-flex';
+    wrap.style.alignItems = 'center';
+    wrap.style.justifyContent = 'center';
+    wrap.style.direction = 'rtl';
+    wrap.style.lineHeight = '1';
+    const lbl = Q.kaligrafiGlyph(0, sizePx, color);
+    lbl.style.marginLeft = '-0.14em';
+    const name = Q.kaligrafiGlyph(surahNumber, sizePx, color);
+    name.style.marginRight = '-0.14em';
+    wrap.appendChild(lbl);
+    wrap.appendChild(name);
+    return wrap;
 };

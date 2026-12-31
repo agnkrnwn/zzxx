@@ -1,0 +1,154 @@
+{
+    "juz": [
+      {
+        "number": 1,
+        "start": {"surah": 1, "ayah": 1, "page": 1},
+        "end": {"surah": 2, "ayah": 141, "page": 21}
+      },
+      {
+        "number": 2,
+        "start": {"surah": 2, "ayah": 142, "page": 22},
+        "end": {"surah": 2, "ayah": 252, "page": 41}
+      },
+      {
+        "number": 3,
+        "start": {"surah": 2, "ayah": 253, "page": 42},
+        "end": {"surah": 3, "ayah": 92, "page": 61}
+      },
+      {
+        "number": 4,
+        "start": {"surah": 3, "ayah": 93, "page": 62},
+        "end": {"surah": 4, "ayah": 23, "page": 81}
+      },
+      {
+        "number": 5,
+        "start": {"surah": 4, "ayah": 24, "page": 82},
+        "end": {"surah": 4, "ayah": 147, "page": 101}
+      },
+      {
+        "number": 6,
+        "start": {"surah": 4, "ayah": 148, "page": 102},
+        "end": {"surah": 5, "ayah": 81, "page": 121}
+      },
+      {
+        "number": 7,
+        "start": {"surah": 5, "ayah": 82, "page": 122},
+        "end": {"surah": 6, "ayah": 110, "page": 141}
+      },
+      {
+        "number": 8,
+        "start": {"surah": 6, "ayah": 111, "page": 142},
+        "end": {"surah": 7, "ayah": 87, "page": 161}
+      },
+      {
+        "number": 9,
+        "start": {"surah": 7, "ayah": 88, "page": 162},
+        "end": {"surah": 8, "ayah": 40, "page": 181}
+      },
+      {
+        "number": 10,
+        "start": {"surah": 8, "ayah": 41, "page": 182},
+        "end": {"surah": 9, "ayah": 92, "page": 201}
+      },
+      {
+        "number": 11,
+        "start": {"surah": 9, "ayah": 93, "page": 202},
+        "end": {"surah": 11, "ayah": 5, "page": 221}
+      },
+      {
+        "number": 12,
+        "start": {"surah": 11, "ayah": 6, "page": 222},
+        "end": {"surah": 12, "ayah": 52, "page": 241}
+      },
+      {
+        "number": 13,
+        "start": {"surah": 12, "ayah": 53, "page": 242},
+        "end": {"surah": 14, "ayah": 52, "page": 261}
+      },
+      {
+        "number": 14,
+        "start": {"surah": 15, "ayah": 1, "page": 262},
+        "end": {"surah": 16, "ayah": 128, "page": 281}
+      },
+      {
+        "number": 15,
+        "start": {"surah": 17, "ayah": 1, "page": 282},
+        "end": {"surah": 18, "ayah": 74, "page": 301}
+      },
+      {
+        "number": 16,
+        "start": {"surah": 18, "ayah": 75, "page": 302},
+        "end": {"surah": 20, "ayah": 135, "page": 321}
+      },
+      {
+        "number": 17,
+        "start": {"surah": 21, "ayah": 1, "page": 322},
+        "end": {"surah": 22, "ayah": 78, "page": 341}
+      },
+      {
+        "number": 18,
+        "start": {"surah": 23, "ayah": 1, "page": 342},
+        "end": {"surah": 25, "ayah": 20, "page": 361}
+      },
+      {
+        "number": 19,
+        "start": {"surah": 25, "ayah": 21, "page": 362},
+        "end": {"surah": 27, "ayah": 55, "page": 381}
+      },
+      {
+        "number": 20,
+        "start": {"surah": 27, "ayah": 56, "page": 382},
+        "end": {"surah": 29, "ayah": 45, "page": 401}
+      },
+      {
+        "number": 21,
+        "start": {"surah": 29, "ayah": 46, "page": 402},
+        "end": {"surah": 33, "ayah": 30, "page": 421}
+      },
+      {
+        "number": 22,
+        "start": {"surah": 33, "ayah": 31, "page": 422},
+        "end": {"surah": 36, "ayah": 27, "page": 441}
+      },
+      {
+        "number": 23,
+        "start": {"surah": 36, "ayah": 28, "page": 442},
+        "end": {"surah": 39, "ayah": 31, "page": 461}
+      },
+      {
+        "number": 24,
+        "start": {"surah": 39, "ayah": 32, "page": 462},
+        "end": {"surah": 41, "ayah": 46, "page": 481}
+      },
+      {
+        "number": 25,
+        "start": {"surah": 41, "ayah": 47, "page": 482},
+        "end": {"surah": 45, "ayah": 37, "page": 501}
+      },
+      {
+        "number": 26,
+        "start": {"surah": 46, "ayah": 1, "page": 502},
+        "end": {"surah": 51, "ayah": 30, "page": 521}
+      },
+      {
+        "number": 27,
+        "start": {"surah": 51, "ayah": 31, "page": 522},
+        "end": {"surah": 57, "ayah": 29, "page": 541}
+      },
+      {
+        "number": 28,
+        "start": {"surah": 58, "ayah": 1, "page": 542},
+        "end": {"surah": 66, "ayah": 12, "page": 561}
+      },
+      {
+        "number": 29,
+        "start": {"surah": 67, "ayah": 1, "page": 562},
+        "end": {"surah": 77, "ayah": 50, "page": 581}
+      },
+      {
+        "number": 30,
+        "start": {"surah": 78, "ayah": 1, "page": 582},
+        "end": {"surah": 114, "ayah": 6, "page": 604}
+      }
+    ]
+  }

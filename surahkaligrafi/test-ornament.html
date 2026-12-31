@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Potongan Kaligrafi & Ayat</title>
+  <style>
+    @font-face {
+      font-family: "surah";
+      src: url("/surahkaligrafi/font-kaligrafi.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "fk";
+      src: url("/surahkaligrafi/fk.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f5f5f5;
+      color: #111827;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .meta {
+      direction: ltr;
+      text-align: left;
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+
+    [class^="icon-"]:before {
+      font-family: "surah";
+      font-style: normal;
+      font-weight: normal;
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .icon-0:before { content: "\e800"; }
+    .icon-1:before { content: "\e801"; }
+    .icon-2:before { content: "\e802"; }
+    .icon-36:before { content: "\e824"; }
+    .icon-112:before { content: "\e870"; }
+    .icon-115:before { content: "\e873"; }
+
+    /* Gabungan kaligrafi rapat */
+    .surah-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      direction: rtl;
+      font-size: 3rem;
+      color: #374151;
+    }
+
+    .surah-pair .icon-0:before { margin-inline-end: -0.14em; }
+    .surah-pair [class^="icon-"]:not(.icon-0):before { margin-inline-start: -0.14em; }
+
+    .bismillah {
+      font-size: 2.5rem;
+      text-align: center;
+      color: #1f2937;
+    }
+
+    /* Satu run shaping untuk ayat + nomor ayat */
+    .ayat-test {
+      font-family: "fk", serif;
+      font-size: 2.1rem;
+      line-height: 2.4;
+      direction: rtl;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ccmp" 1, "rlig" 1;
+    }
+
+    .num {
+      color: #b45309;
+      margin: 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Test 1: Gabungan kaligrafi surah -->
+    <div class="card">
+      <div class="meta">test 1 · icon-0 + icon-1 / icon-2 / icon-36 / icon-112</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+        <div class="surah-pair" aria-hidden="true"><i class="icon-0"></i><i class="icon-1"></i></div>
+        <div class="surah-pair" aria-hidden="true"><i class="icon-0"></i><i class="icon-2"></i></div>
+        <div class="surah-pair" aria-hidden="true"><i class="icon-0"></i><i class="icon-36"></i></div>
+        <div class="surah-pair" aria-hidden="true"><i class="icon-0"></i><i class="icon-112"></i></div>
+      </div>
+    </div>
+
+    <!-- Test 2: Bismillah -->
+    <div class="card">
+      <div class="meta">test 2 · icon-115</div>
+      <div class="bismillah" aria-hidden="true"><i class="icon-115"></i></div>
+    </div>
+
+    <!-- Test 3: Potongan ayat + nomor 1, 2, 3 digit -->
+    <div class="card">
+      <div class="meta">test 3 · fk.woff2 (1-digit, 2-digit, 3-digit)</div>
+      <div class="ayat-test">
+        الۤمّۤ <span class="num">۝١</span>
+        ... قُلْ هُوَ اللّٰهُ اَحَدٌ <span class="num">۝١٢</span>
+        ... وَاِلٰهُكُمْ اِلٰهٌ وَّاحِدٌ <span class="num">۝٢٨٦</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

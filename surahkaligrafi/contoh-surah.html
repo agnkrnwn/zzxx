@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview Al-Fatihah & Icon Surah</title>
+  <style>
+  /* 1. Kaligrafi nama surah & bismillah */
+  @font-face {
+    font-family: "surah";
+    src: url("/surahkaligrafi/font-kaligrafi.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  /* 2. Font mushaf utama (fk.woff2: GSUB/GPOS + 813 glyphs) */
+  @font-face {
+    font-family: "ayat";
+    src: url("/surahkaligrafi/fk.woff2") format("woff2");
+    font-display: swap;
+  }
+
+  [class*=" icon-"]:before,
+  [class^="icon-"]:before {
+    font-family: "surah";
+    font-style: normal;
+    font-weight: normal;
+    display: inline-block;
+    line-height: 1;
+  }
+
+  .icon-0:before { content: "\e800"; }
+  .icon-1:before { content: "\e801"; }
+  .icon-115:before { content: "\e873"; }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 24px;
+    background: #f5f5f5;
+    color: #111;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .surah-hero {
+    text-align: center;
+    direction: ltr;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .surah-meta {
+    font-size: 0.95rem;
+    color: #6b7280;
+    margin-bottom: 8px;
+  }
+
+  .surah-calligraphy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    direction: rtl;
+    font-size: clamp(2.6rem, 6vw, 3.6rem);
+    line-height: 1;
+    color: #374151;
+    letter-spacing: -0.04em;
+  }
+
+  .surah-calligraphy .icon-0:before {
+    margin-inline-end: -0.14em;
+  }
+
+  .surah-calligraphy [class^="icon-"]:not(.icon-0):before {
+    margin-inline-start: -0.14em;
+  }
+
+  .surah-latin {
+    margin: 8px 0 2px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.02em;
+  }
+
+  .surah-meaning {
+    font-size: 1rem;
+    color: #6b7280;
+  }
+
+  .bismillah {
+    text-align: center;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin: 8px 0 22px;
+    color: #1f2937;
+  }
+
+  .ayat-arab {
+    font-family: "ayat", serif;
+    font-size: 2rem;
+    line-height: 2.3;
+    text-align: justify;
+    direction: rtl;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ccmp" 1, "rlig" 1;
+  }
+
+  .ayah-num {
+    font-family: "ayat", serif;
+    color: #b45309;
+    margin: 0 4px;
+    font-size: 1.55rem;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 14px;
+    color: #374151;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+    direction: ltr;
+  }
+
+  .box {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 6px;
+    text-align: center;
+    background: #fafafa;
+  }
+
+  .box i {
+    font-size: 2rem;
+    color: #111;
+  }
+
+  .label {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #6b7280;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Preview Al-Fatihah -->
+    <div class="card">
+      <div class="surah-hero">
+        <div class="surah-meta">Surah Makkiyah · Juz 1 · 7 ayat</div>
+        <div class="surah-calligraphy" aria-hidden="true">
+          <i class="icon-0"></i>
+          <i class="icon-1"></i>
+        </div>
+        <h1 class="surah-latin">Al-Fatihah</h1>
+        <div class="surah-meaning">Pembuka</div>
+      </div>
+
+      <div class="bismillah" aria-hidden="true">
+        <i class="icon-115"></i>
+      </div>
+
+      <div class="ayat-arab">
+        بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ <span class="ayah-num">۝١</span>
+        الْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ <span class="ayah-num">۝٢</span>
+        الرَّحْمٰنِ الرَّحِيْمِ <span class="ayah-num">۝٣</span>
+        مٰلِكِ يَوْمِ الدِّيْنِ <span class="ayah-num">۝٤</span>
+        اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ <span class="ayah-num">۝٥</span>
+        اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ <span class="ayah-num">۝٦</span>
+        صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ <span class="ayah-num">۝٧</span>
+      </div>
+    </div>
+
+    <!-- Grid Semua Icon 0 - 115 -->
+    <div class="card">
+      <div class="section-title">Semua Icon Kaligrafi (icon-0 s/d icon-115)</div>
+      <div id="grid" class="grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const grid = document.getElementById("grid");
+    const style = document.createElement("style");
+    let css = "";
+
+    for (let i = 0; i <= 115; i++) {
+      const hex = (0xe800 + i).toString(16);
+      css += `.icon-${i}:before { content: "\\${hex}"; }\n`;
+
+      const label = i === 0 ? "icon-0" : i === 115 ? "icon-115 (bismillah)" : `surah ${i}`;
+      const div = document.createElement("div");
+      div.className = "box";
+      div.innerHTML = `<i class="icon-${i}"></i><div class="label">${label}</div>`;
+      grid.appendChild(div);
+    }
+
+    style.textContent = css;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
